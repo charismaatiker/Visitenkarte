@@ -1,0 +1,335 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Die ultimative Side quest</title>
+<!-- Google Font -->
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&display=swap" rel="stylesheet">
+<style>
+ :root{
+   --bg: #000;
+   --neon: #0a7cff; /* neon dunkel blau */
+   --neon-2: #063b7a; /* tieferes blau für subtile variation */
+   --muted: rgba(10,124,255,0.08);
+   --glass: rgba(255,255,255,0.03);
+ }
+ /* Page reset */
+ * { box-sizing: border-box; margin: 0; padding: 0; }
+ html,body { height: 100%; background: var(--bg); color: var(--neon); font-family: "Bebas Neue", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; -webkit-font-smoothing: antialiased; }
+ /* Centering container */
+ .stage{
+   min-height:100vh;
+   display:flex;
+   align-items:center;
+   justify-content:center;
+   position:relative;
+   overflow:hidden;
+   padding:30px;
+ }
+ /* Subtle industrial grid lines */
+ .grid {
+   position:absolute;
+   inset:0;
+   background-image:
+     linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+     linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+   background-size: 240px 240px, 240px 240px;
+   opacity:0.12;
+   transform: rotate(-2deg) scale(1.2);
+   pointer-events:none;
+ }
+ /* Animated neon bars (industrial vibe) */
+ .bars{
+   position:absolute;
+   inset:0;
+   pointer-events:none;
+ }
+ .bar{
+   position:absolute;
+   top:-30%;
+   width:2px;
+   height:160%;
+   background: linear-gradient(180deg, transparent, rgba(10,124,255,0.12), transparent);
+   filter: blur(6px);
+   opacity:0.25;
+   transform: translateX(0);
+   animation: drift linear infinite;
+ }
+ .bar.b1 { left: 8%; animation-duration: 28s; animation-delay: -2s; }
+ .bar.b2 { left: 23%; animation-duration: 34s; animation-delay: -6s; opacity:0.18; }
+ .bar.b3 { left: 45%; animation-duration: 20s; animation-delay: -4s; opacity:0.22; }
+ .bar.b4 { left: 68%; animation-duration: 30s; animation-delay: -10s; opacity:0.15; }
+ .bar.b5 { left: 85%; animation-duration: 26s; animation-delay: -1s; opacity:0.2; }
+ @keyframes drift {
+   0% { transform: translateY(-10%) skewX(-6deg); opacity:0.18; }
+   50% { transform: translateY(10%) skewX(4deg); opacity:0.28; }
+   100% { transform: translateY(-10%) skewX(-6deg); opacity:0.18; }
+ }
+ /* main card */
+ .card{
+   width:100%;
+   max-width:920px;
+   padding:36px;
+   background: linear-gradient(180deg, rgba(10,124,255,0.02), rgba(6,59,122,0.02));
+   border: 1px solid rgba(10,124,255,0.06);
+   backdrop-filter: blur(6px);
+   box-shadow: 0 10px 40px rgba(2,6,10,0.7), 0 0 40px rgba(10,124,255,0.02) inset;
+   border-radius:12px;
+   position:relative;
+   z-index:2;
+   overflow:hidden;
+ }
+ /* Title */
+ h1{
+   font-size: clamp(28px, 7vw, 64px);
+   letter-spacing: 1px;
+   color: var(--neon);
+   text-shadow:
+     0 0 18px rgba(10,124,255,0.18),
+     0 0 40px rgba(0,80,160,0.12);
+   line-height:1;
+   font-weight:900;
+   margin-bottom: 18px;
+ }
+ .subtitle {
+   font-size: clamp(12px, 2vw, 16px);
+   color: var(--neon-2);
+   opacity:0.9;
+   margin-bottom: 20px;
+ }
+ /* list */
+ .list {
+   font-size: clamp(18px, 2.8vw, 26px);
+   color: var(--neon);
+   margin-left: 8px;
+   margin-bottom: 26px;
+   line-height:1.6;
+ }
+ .list .item {
+   margin: 8px 0;
+ }
+ /* follow text */
+ .follow {
+   margin-top: 6px;
+   font-size: clamp(12px, 1.9vw, 16px);
+   color: var(--neon-2);
+   letter-spacing:0.6px;
+ }
+ /* QR + profile block */
+ .qrBlock{
+   margin-top: 22px;
+   display:flex;
+   gap:18px;
+   align-items:center;
+ }
+ .qr {
+   width:120px;
+   height:120px;
+   min-width:120px;
+   border-radius:8px;
+   padding:6px;
+   background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+   border:1px solid rgba(10,124,255,0.08);
+   box-shadow: 0 6px 20px rgba(2,6,10,0.6), 0 0 12px rgba(10,124,255,0.03) inset;
+ }
+ .profileMeta{
+   display:flex;
+   flex-direction:column;
+   gap:6px;
+ }
+ .profileMeta a{
+   color:var(--neon);
+   font-size:18px;
+   text-decoration:none;
+   text-shadow:0 0 6px rgba(10,124,255,0.06);
+ }
+ .profileMeta .small{
+   font-size:12px;
+   color:var(--neon-2);
+   opacity:0.9;
+ }
+ /* small footer note */
+ .foot {
+   margin-top:18px;
+   font-size:11px;
+   color: rgba(10,124,255,0.25);
+ }
+ /* subtle neon flicker on title to feel like lightning */
+ @keyframes flicker {
+   0%,100% { opacity:1; text-shadow:0 0 6px rgba(10,124,255,0.12), 0 0 30px rgba(10,124,255,0.06); }
+   8% { opacity:0.85; text-shadow:none; }
+   9% { opacity:1; text-shadow:0 0 20px rgba(10,124,255,0.18); }
+   30% { opacity:0.95; }
+ }
+ h1 { animation: flicker 6s linear infinite; }
+ /* Responsive tweaks */
+ @media (max-width:640px){
+   .qr { width:96px; height:96px; min-width:96px; }
+   .card { padding:22px; }
+ }
+ /* small interactive hover for list (minimal) */
+ .list .item:hover{
+   transform: translateX(6px);
+   transition: transform 220ms ease;
+   color: #a6dbff;
+ }
+ /* canvas lightning sits behind .card but above background */
+ #fx {
+   position:absolute;
+   inset:0;
+   z-index:1;
+   pointer-events:none;
+ }
+</style>
+</head>
+<body>
+<div class="stage" role="main">
+<div class="grid" aria-hidden="true"></div>
+<div class="bars" aria-hidden="true">
+<div class="bar b1"></div>
+<div class="bar b2"></div>
+<div class="bar b3"></div>
+<div class="bar b4"></div>
+<div class="bar b5"></div>
+</div>
+<!-- canvas for lightning-style micro flashes -->
+<canvas id="fx" width="1600" height="900" aria-hidden="true"></canvas>
+<div class="card" role="article" aria-label="Side quest card">
+<h1>Du hast TTT gefunden. das ist Die ultimative Side quest!</h1>
+<div class="subtitle">Fick mich wenn du das cool findest.</div>
+<div class="list" role="list" aria-label="Liste">
+<div class="item">Willst du mit mir…</div>
+<div class="item">Drugs abusen?</div>
+<div class="item">Tanzen?</div>
+<div class="item">zsm aufs nächste Rave?</div>
+</div>
+<div class="follow">Folge den TOTALEN TECHNO TÜRKEN auf Instagram</div>
+<div class="qrBlock">
+<!-- QR: generated via Google Chart API. If the service blocks, replace with another QR provider or local generator. -->
+<div class="qr" title="QR Code zu Instagram">
+<div class="qr" title="QR Code zu Instagram">
+<!-- Neuer QR: stabiler Anbieter + Fallback -->
+<a id="qrLink" href="https://www.instagram.com/charismaatiker?igsh=aWtrbTNyNDJna2ph" target="_blank" rel="noopener noreferrer">
+<img id="qrImg"
+     src="https://api.qrserver.com/v1/create-qr-code/?size=360x360&data=https%3A%2F%2Fwww.instagram.com%2Fcharismaatiker%3Figsh%3DaWtrbTNyNDJna2ph"
+     alt="QR Code Instagram charismaatiker"
+     style="width:100%;height:100%;border-radius:6px;display:block;"
+     onerror="(function(img){img.onerror=null;img.src='https://chart.googleapis.com/chart?cht=qr&chs=360x360&chl=https%3A%2F%2Fwww.instagram.com%2Fcharismaatiker%3Figsh%3DaWtrbTNyNDJna2ph&chld=L|1';})(this)">
+</img>
+</a>
+</div>
+<div class="profileMeta">
+<a href="https://www.instagram.com/charismaatiker?igsh=aWtrbTNyNDJna2ph" target="_blank" rel="noopener noreferrer">@charismaatiker</a>
+<div class="small">Öffne das Profil — QR scannen oder klicken</div>
+<div class="foot">Designed minimal, industrial & neon — für Rave Vibes.</div>
+</div>
+</div>
+</div>
+</div>
+<script>
+/* Small JS: canvas "lightning" micro flashes to create moving techno blitze.
+  Keeps behavior subtle and lightweight.
+*/
+(function(){
+ const canvas = document.getElementById('fx');
+ const ctx = canvas.getContext('2d');
+ let W = canvas.width = window.innerWidth;
+ let H = canvas.height = window.innerHeight;
+ window.addEventListener('resize', ()=> {
+   W = canvas.width = window.innerWidth;
+   H = canvas.height = window.innerHeight;
+ });
+ // create occasional bolt objects
+ let bolts = [];
+ function Bolt(){
+   this.x = Math.random() * W;
+   this.y = Math.random() * H * 0.6;
+   this.life = 0;
+   this.maxLife = 18 + Math.random()*12;
+   this.segs = 3 + Math.floor(Math.random()*5);
+   this.width = 1 + Math.random()*2.6;
+   this.color = 'rgba(10,124,255,';
+   this.path = [];
+   // build random path
+   for(let i=0;i<this.segs;i++){
+     this.path.push({
+       x: this.x + (Math.random()-0.5) * 220,
+       y: this.y + i * (H*0.08 + Math.random()*40)
+     });
+   }
+ }
+ Bolt.prototype.draw = function(ctx){
+   ctx.save();
+   // glow stroke
+   ctx.beginPath();
+   ctx.moveTo(this.x, this.y);
+   for(let p of this.path) ctx.lineTo(p.x, p.y);
+   ctx.closePath();
+   const a = Math.max(0, 1 - this.life/this.maxLife);
+   ctx.strokeStyle = this.color + (0.08 * a) + ')';
+   ctx.lineWidth = 8 * (0.4 + a*0.8);
+   ctx.shadowBlur = 30 * a;
+   ctx.shadowColor = 'rgba(10,124,255,0.6)';
+   ctx.stroke();
+   // inner bright stroke
+   ctx.beginPath();
+   ctx.moveTo(this.x, this.y);
+   for(let p of this.path) ctx.lineTo(p.x, p.y);
+   ctx.strokeStyle = this.color + (0.9 * a) + ')';
+   ctx.lineWidth = this.width * (0.6 + a*0.8);
+   ctx.shadowBlur = 10 * a;
+   ctx.stroke();
+   ctx.restore();
+ }
+ function tick(){
+   // fade canvas slightly for trails
+   ctx.fillStyle = 'rgba(0,0,0,0.18)';
+   ctx.fillRect(0,0,W,H);
+   // maybe spawn a bolt occasionally
+   if(Math.random() < 0.03 || (bolts.length < 1 && Math.random() < 0.4)){
+     bolts.push(new Bolt());
+   }
+   // update & draw
+   for(let i=bolts.length-1;i>=0;i--){
+     let b = bolts[i];
+     b.life++;
+     b.draw(ctx);
+     if(b.life > b.maxLife) bolts.splice(i,1);
+   }
+   requestAnimationFrame(tick);
+ }
+ // subtle background gradient wash to emphasize neon (drawn once, behind everything)
+ function drawGradientWash(){
+   const g = ctx.createLinearGradient(0,0,W,H);
+   g.addColorStop(0, 'rgba(6,59,122,0.05)');
+   g.addColorStop(0.5, 'rgba(10,124,255,0.02)');
+   g.addColorStop(1, 'rgba(0,0,0,0)');
+   ctx.fillStyle = g;
+   ctx.fillRect(0,0,W,H);
+ }
+ // initial fill
+ ctx.clearRect(0,0,W,H);
+ drawGradientWash();
+ tick();
+ // small occasional global flash to mimic lightning hit
+ setInterval(()=>{
+   if(Math.random() < 0.18){
+     // flash overlay
+     const flash = document.createElement('div');
+     flash.style.position='fixed';
+     flash.style.inset='0';
+     flash.style.zIndex=9999;
+     flash.style.pointerEvents='none';
+     flash.style.background='rgba(10,124,255,0.035)';
+     flash.style.opacity='0';
+     flash.style.transition='opacity 120ms ease-out';
+     document.body.appendChild(flash);
+     requestAnimationFrame(()=> flash.style.opacity='1');
+     setTimeout(()=>{ flash.style.opacity='0'; setTimeout(()=>flash.remove(),140); }, 110 + Math.random()*240);
+   }
+ }, 900);
+})();
+</script>
+</body>
+</html>
